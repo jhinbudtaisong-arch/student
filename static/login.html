@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Korpor Classroom | เข้าสู่ระบบ</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="theme-auth">
+    <div class="page-shell auth-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Authentication</p>
+          <h1>เข้าสู่ระบบสำหรับครู นักเรียน และผู้ดูแล</h1>
+          <p class="hero-copy">
+            สมัครสมาชิกเพื่อส่งคำขอเข้าใช้งาน จากนั้นรอผู้ดูแลระบบอนุมัติก่อนจึงจะเข้าสู่ระบบได้
+          </p>
+        </div>
+        <div id="loginNotice" class="status-pill">เริ่มต้นด้วยการเข้าสู่ระบบหรือส่งคำขอสมัครสมาชิก</div>
+      </header>
+
+      <main class="auth-layout">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Login</p>
+              <h2>เข้าสู่ระบบ</h2>
+            </div>
+          </div>
+          <form id="loginForm" class="join-form">
+            <label class="field">
+              <span>ประเภทบัญชี</span>
+              <select id="loginRole">
+                <option value="teacher">ครู</option>
+                <option value="student">นักเรียน</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>ชื่อผู้ใช้</span>
+              <input id="loginUsername" type="text" maxlength="50" placeholder="เช่น teacher01">
+            </label>
+            <label class="field">
+              <span>รหัสผ่าน</span>
+              <input id="loginPassword" type="password" maxlength="128" placeholder="กรอกรหัสผ่าน">
+            </label>
+            <button class="button button-primary" type="submit">เข้าสู่ระบบ</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Register</p>
+              <h2>ส่งคำขอสมัครสมาชิก</h2>
+            </div>
+          </div>
+          <form id="registerForm" class="join-form">
+            <label class="field">
+              <span>ประเภทบัญชี</span>
+              <select id="registerRole">
+                <option value="teacher">ครู</option>
+                <option value="student">นักเรียน</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>ชื่อที่ใช้แสดง</span>
+              <input id="registerDisplayName" type="text" maxlength="100" placeholder="เช่น ครูอร หรือ ม.2/1 สมชาย">
+            </label>
+            <label class="field">
+              <span>ชื่อผู้ใช้</span>
+              <input id="registerUsername" type="text" maxlength="50" placeholder="ใช้ a-z 0-9 . _ -">
+            </label>
+            <label class="field">
+              <span>รหัสผ่าน</span>
+              <input id="registerPassword" type="password" maxlength="128" placeholder="อย่างน้อย 6 ตัวอักษร">
+            </label>
+            <button class="button button-primary" type="submit">ส่งคำขอสมัครสมาชิก</button>
+          </form>
+          <p class="subtle">ผู้ดูแลระบบเริ่มต้น: <code>admin</code> / <code>admin123456</code></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/login.js" defer></script>
+  </body>
+</html>

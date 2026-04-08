@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Korpor Classroom | ครู</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="theme-teacher">
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Teacher Console</p>
+          <h1>ห้องเรียนสดสำหรับครู</h1>
+          <p class="hero-copy">
+            ส่งคำถามไปยังเครื่องนักเรียน ดูคำตอบแบบเรียลไทม์ เก็บคะแนน และวิเคราะห์ว่าใครตอบถูกหรือผิด
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="account-badge">
+            <span class="metric-label">บัญชีครู</span>
+            <strong id="teacherAccountName">-</strong>
+          </div>
+          <button id="newRoomBtn" class="button button-secondary" type="button">สร้างห้องใหม่</button>
+          <a id="exportBtn" class="button button-ghost" href="#">ส่งออก CSV</a>
+          <button id="teacherLogoutBtn" class="button button-ghost" type="button">ออกจากระบบ</button>
+        </div>
+      </header>
+
+      <section class="room-strip">
+        <div class="metric-card accent-card">
+          <span class="metric-label">รหัสห้อง</span>
+          <strong id="roomCode" class="room-code">-</strong>
+          <button id="copyRoomBtn" class="mini-button" type="button">คัดลอก</button>
+        </div>
+        <div class="metric-card wide-card">
+          <span class="metric-label">ลิงก์สำหรับนักเรียน</span>
+          <a id="joinLink" class="join-link" href="#" target="_blank" rel="noreferrer">-</a>
+          <button id="copyLinkBtn" class="mini-button" type="button">คัดลอกลิงก์</button>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">สถานะระบบ</span>
+          <strong id="teacherNotice" class="status-pill">กำลังเชื่อมต่อ...</strong>
+        </div>
+      </section>
+
+      <main class="teacher-layout">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">ส่งคำถาม</p>
+              <h2>สร้างโจทย์ใหม่</h2>
+            </div>
+          </div>
+
+          <form id="questionForm" class="question-form">
+            <label class="field">
+              <span>คำถาม</span>
+              <textarea id="questionPrompt" rows="4" placeholder="ตัวอย่าง: เมืองหลวงของประเทศไทยคือข้อใด"></textarea>
+            </label>
+
+            <div class="option-grid">
+              <label class="field">
+                <span>ตัวเลือก A</span>
+                <input id="optionA" type="text" placeholder="กรอกตัวเลือก A">
+              </label>
+              <label class="field">
+                <span>ตัวเลือก B</span>
+                <input id="optionB" type="text" placeholder="กรอกตัวเลือก B">
+              </label>
+              <label class="field">
+                <span>ตัวเลือก C</span>
+                <input id="optionC" type="text" placeholder="กรอกตัวเลือก C">
+              </label>
+              <label class="field">
+                <span>ตัวเลือก D</span>
+                <input id="optionD" type="text" placeholder="กรอกตัวเลือก D">
+              </label>
+            </div>
+
+            <div class="inline-fields">
+              <label class="field compact-field">
+                <span>คำตอบที่ถูก</span>
+                <select id="correctIndex">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </label>
+              <label class="field compact-field">
+                <span>คะแนน</span>
+                <input id="questionPoints" type="number" min="1" max="100" value="1">
+              </label>
+            </div>
+
+            <div class="inline-fields">
+              <label class="field compact-field">
+                <span>Tags</span>
+                <input id="questionTags" type="text" placeholder="เช่น บวกเลข, จำนวนเต็ม, เรขาคณิต">
+              </label>
+              <label class="field compact-field">
+                <span>ตั้งเวลาส่ง</span>
+                <input id="questionSchedule" type="datetime-local">
+              </label>
+            </div>
+            <div class="inline-fields">
+              <label class="field compact-field">
+                <span>ส่งให้</span>
+                <select id="questionAudienceType">
+                  <option value="all">ทั้งห้อง</option>
+                  <option value="group">เฉพาะกลุ่ม</option>
+                  <option value="students">เฉพาะรายบุคคล</option>
+                </select>
+              </label>
+              <label id="questionTargetGroupField" class="field compact-field is-hidden">
+                <span>กลุ่มเป้าหมาย</span>
+                <select id="questionTargetGroup">
+                  <option value="">เลือกกลุ่ม</option>
+                  <option value="A">Group A</option>
+                  <option value="B">Group B</option>
+                  <option value="C">Group C</option>
+                  <option value="D">Group D</option>
+                  <option value="E">Group E</option>
+                  <option value="F">Group F</option>
+                  <option value="G">Group G</option>
+                </select>
+              </label>
+            </div>
+            <label id="questionTargetStudentsField" class="field is-hidden">
+              <span>เลือกนักเรียนปลายทาง</span>
+              <div id="questionTargetStudents" class="target-student-list empty-state">
+                ยังไม่มีนักเรียนให้เลือก
+              </div>
+            </label>
+            <p class="helper-text">
+              ไม่ใส่เวลา = ส่งทันที, ใส่หลาย tag ได้โดยคั่นด้วยเครื่องหมายจุลภาค, และเลือกได้ว่าจะส่งทั้งห้อง เฉพาะกลุ่ม หรือเฉพาะนักเรียนที่เลือก
+            </p>
+            <button class="button button-primary" type="submit">ส่งคำถามไปยังนักเรียน</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head with-action">
+            <div>
+              <p class="section-kicker">ผลลัพธ์สด</p>
+              <h2>คำถามปัจจุบัน</h2>
+            </div>
+            <button id="closeQuestionBtn" class="button button-secondary" type="button">ปิดคำถาม</button>
+          </div>
+          <div id="currentQuestionPanel" class="empty-state">
+            ยังไม่มีคำถามในห้องนี้
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">ภาพรวม</p>
+              <h2>สถิติชั้นเรียน</h2>
+            </div>
+          </div>
+          <div id="analyticsGrid" class="analytics-grid"></div>
+          <div class="divider"></div>
+          <h3>นักเรียนที่เข้าห้อง</h3>
+          <div id="studentRoster" class="roster-list empty-state">
+            ยังไม่มีนักเรียนเข้าห้อง
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Heat Map</p>
+              <h2>Performance Heat Map</h2>
+            </div>
+          </div>
+          <p class="subtle">ดูการตอบถูก ผิด ข้ามข้อ หรือยังไม่ตอบของนักเรียนแต่ละคนแบบรายข้อ</p>
+          <div id="heatmapPanel" class="empty-state">
+            เมื่อมีคำถามและคำตอบแล้ว heat map จะปรากฏที่นี่
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">กลุ่มนักเรียน</p>
+              <h2>ลากเพื่อแบ่งกลุ่ม A-G</h2>
+            </div>
+          </div>
+          <p class="subtle">ลากการ์ดนักเรียนไปวางในคอลัมน์ A-G เพื่อใช้ส่งคำถามเฉพาะกลุ่มได้ทันที</p>
+          <div id="groupBoard" class="group-board empty-state">
+            ยังไม่มีนักเรียนเข้าห้อง
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">ตารางคะแนน</p>
+              <h2>คะแนนสะสมรายคน</h2>
+            </div>
+          </div>
+          <p class="subtle">คลิกที่รายชื่อนักเรียนจากตารางหรือรายการด้านบน เพื่อดู Radar Chart และสรุปรายบุคคล</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>อันดับ</th>
+                  <th>ชื่อ</th>
+                  <th>กลุ่ม</th>
+                  <th>ออนไลน์</th>
+                  <th>คะแนน</th>
+                  <th>ถูก</th>
+                  <th>ผิด</th>
+                  <th>ความแม่นยำ</th>
+                </tr>
+              </thead>
+              <tbody id="scoreboardBody">
+                <tr>
+                  <td colspan="8" class="table-empty">ยังไม่มีข้อมูลคะแนน</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">วิเคราะห์รายบุคคล</p>
+              <h2>Radar Chart นักเรียน</h2>
+            </div>
+          </div>
+          <div id="studentAnalysisEmpty" class="empty-state">
+            เลือกนักเรียนอย่างน้อย 1 คนเพื่อดูกราฟวิเคราะห์รายบุคคล
+          </div>
+          <div id="studentAnalysisPanel" class="analysis-layout is-hidden">
+            <div class="analysis-visual">
+              <div class="analysis-topline">
+                <div>
+                  <p id="studentFocusMeta" class="question-caption">-</p>
+                  <h3 id="studentFocusName">-</h3>
+                </div>
+                <div id="studentFocusBadges" class="question-summary"></div>
+              </div>
+              <div class="radar-stage">
+                <canvas id="studentRadarCanvas"></canvas>
+              </div>
+            </div>
+            <div class="analysis-sidebar">
+              <div id="studentFocusSummary" class="analytics-grid"></div>
+              <div class="divider"></div>
+              <h3>คำตอบล่าสุดของนักเรียนคนนี้</h3>
+              <div id="studentRecentAnswers" class="history-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">ประวัติ</p>
+              <h2>คลังคำถามที่ผ่านมา</h2>
+            </div>
+          </div>
+          <div id="historyList" class="history-list empty-state">
+            เมื่อส่งคำถามแล้ว ประวัติจะปรากฏที่นี่
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/teacher.js" defer></script>
+  </body>
+</html>

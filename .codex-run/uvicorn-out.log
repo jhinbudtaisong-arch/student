@@ -1,0 +1,31 @@
+INFO:     127.0.0.1:50381 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64879 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64880 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61200 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61200 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64983 - "GET /static/login.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64983 - "GET /api/auth/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64983 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54933 - "POST /api/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /teacher HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /static/style.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54933 - "GET /static/teacher.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /api/auth/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "POST /api/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /api/rooms/VMDV82/state?role=teacher HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53291 - "GET /student?room=VMDV82 HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53291 - "GET /api/auth/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53291 - "GET /api/rooms/VMDV82/state?role=teacher HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56469 - "GET /student?room=VMDV82 HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:56469 - "GET /login?role=student HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56469 - "GET /static/login.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56469 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56469 - "GET /api/auth/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52794 - "POST /api/auth/login HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:62757 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65118 - "POST /api/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65118 - "GET /student HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65118 - "GET /static/style.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49671 - "GET /static/student.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49671 - "GET /api/auth/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49671 - "GET /api/rooms/9KWAAS/state?role=student&student_id=3f286ac2e42040c8b4e0b1fce3e185f4 HTTP/1.1" 200 OK

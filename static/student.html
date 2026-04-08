@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Korpor Classroom | นักเรียน</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="theme-student">
+    <div class="page-shell student-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Student Screen</p>
+          <h1>ตอบคำถามจากครูแบบเรียลไทม์</h1>
+          <p class="hero-copy">
+            เข้าห้องด้วยรหัสจากครู รอรับคำถาม และเลือกคำตอบจากเครื่องของตัวเองได้ทันที
+          </p>
+        </div>
+        <div class="student-hero-tools">
+          <div class="account-badge">
+            <span class="metric-label">บัญชีนักเรียน</span>
+            <strong id="studentAccountName">-</strong>
+          </div>
+          <div class="voice-controls">
+            <button id="voiceToggleBtn" class="button button-secondary" type="button">ปิดเสียงเอไอ</button>
+            <button id="replayVoiceBtn" class="button button-ghost" type="button">อ่านคำถามอีกครั้ง</button>
+            <button id="studentLogoutBtn" class="button button-ghost" type="button">ออกจากระบบ</button>
+          </div>
+          <div class="status-pill" id="studentNotice">กรุณาเข้าห้องเรียน</div>
+        </div>
+      </header>
+
+      <main class="student-layout">
+        <section id="joinCard" class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">เข้าห้อง</p>
+              <h2>ข้อมูลนักเรียน</h2>
+            </div>
+          </div>
+          <form id="joinForm" class="join-form">
+            <label class="field">
+              <span>รหัสห้อง</span>
+              <input id="joinRoomCode" type="text" maxlength="6" placeholder="เช่น AB12CD">
+            </label>
+            <label class="field">
+              <span>ชื่อที่ใช้ในห้อง</span>
+              <input id="studentName" type="text" maxlength="100" readonly>
+            </label>
+            <button class="button button-primary" type="submit">เข้าห้องเรียน</button>
+          </form>
+        </section>
+
+        <section id="questionCard" class="card is-hidden">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">คำถามปัจจุบัน</p>
+              <h2 id="studentQuestionTitle">รอครูส่งคำถาม</h2>
+            </div>
+          </div>
+          <div id="studentQuestionPanel" class="empty-state">
+            เมื่อครูส่งคำถาม คำถามจะปรากฏตรงนี้
+          </div>
+        </section>
+
+        <section id="studentSummaryCard" class="card is-hidden">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">ผลของฉัน</p>
+              <h2>คะแนนและผลล่าสุด</h2>
+            </div>
+          </div>
+          <div id="studentMetrics" class="analytics-grid"></div>
+          <div class="divider"></div>
+          <div>
+            <h3>Linked Teachers</h3>
+            <div id="linkedTeachersPanel" class="history-list empty-state">
+              Teachers linked to this account will appear here after joining rooms.
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div id="lastResultPanel" class="empty-state">
+            ยังไม่มีผลการตอบล่าสุด
+          </div>
+        </section>
+      </main>
+
+      <div id="questionModal" class="modal-overlay is-hidden" aria-hidden="true">
+        <div class="modal-card">
+          <div class="card-head with-action">
+            <div>
+              <p class="section-kicker">คำถามใหม่จากครู</p>
+              <h2 id="questionModalTitle">มีคำถามใหม่</h2>
+            </div>
+            <button id="dismissModalBtn" class="mini-button" type="button">ปิด</button>
+          </div>
+          <div id="questionModalContent" class="modal-body"></div>
+          <div class="modal-actions">
+            <button id="modalVoiceToggleBtn" class="button button-secondary" type="button">ปิดเสียงเอไอ</button>
+            <button id="modalSpeakBtn" class="button button-ghost" type="button">อ่านอีกครั้ง</button>
+            <button id="openQuestionBtn" class="button button-primary" type="button">ไปตอบคำถาม</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/student.js" defer></script>
+  </body>
+</html>

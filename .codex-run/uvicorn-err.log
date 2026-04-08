@@ -1,0 +1,13 @@
+INFO:     Started server process [6580]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65359 - "WebSocket /ws/VMDV82?role=teacher" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58051 - "WebSocket /ws/VMDV82?role=teacher" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:63123 - "WebSocket /ws/9KWAAS?role=student&student_id=3f286ac2e42040c8b4e0b1fce3e185f4" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed

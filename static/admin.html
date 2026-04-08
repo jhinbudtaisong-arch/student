@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Korpor Classroom | Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="theme-auth">
+    <div class="page-shell auth-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Admin Console</p>
+          <h1>อนุมัติสมาชิกและติดตามสถานะผู้ใช้</h1>
+          <p class="hero-copy">
+            ผู้ดูแลระบบสามารถอนุมัติหรือปฏิเสธคำขอสมัครของครูและนักเรียน พร้อมติดตามจำนวนผู้ใช้ในระบบได้จากหน้านี้
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="account-badge">
+            <span class="metric-label">บัญชีผู้ดูแล</span>
+            <strong id="adminAccountName">-</strong>
+          </div>
+          <button id="refreshAdminBtn" class="button button-secondary" type="button">รีเฟรช</button>
+          <button id="adminLogoutBtn" class="button button-ghost" type="button">ออกจากระบบ</button>
+        </div>
+      </header>
+
+      <section class="room-strip">
+        <div class="metric-card wide-card">
+          <span class="metric-label">สถานะระบบ</span>
+          <strong id="adminNotice" class="status-pill">กำลังโหลดข้อมูล...</strong>
+        </div>
+      </section>
+
+      <main class="teacher-layout">
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Overview</p>
+              <h2>ภาพรวมผู้ใช้งาน</h2>
+            </div>
+          </div>
+          <div id="adminMetrics" class="analytics-grid"></div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Pending Approval</p>
+              <h2>คำขอที่รออนุมัติ</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ชื่อ</th>
+                  <th>ชื่อผู้ใช้</th>
+                  <th>บทบาท</th>
+                  <th>สมัครเมื่อ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="pendingUsersBody">
+                <tr>
+                  <td colspan="5" class="table-empty">ยังไม่มีคำขอสมัครที่รออนุมัติ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card span-two">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Recent Users</p>
+              <h2>สถานะสมาชิกล่าสุด</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ชื่อ</th>
+                  <th>ชื่อผู้ใช้</th>
+                  <th>บทบาท</th>
+                  <th>สถานะ</th>
+                  <th>ตรวจสอบล่าสุด</th>
+                </tr>
+              </thead>
+              <tbody id="recentUsersBody">
+                <tr>
+                  <td colspan="5" class="table-empty">กำลังโหลดข้อมูลผู้ใช้</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/admin.js" defer></script>
+  </body>
+</html>
