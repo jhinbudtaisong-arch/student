@@ -113,18 +113,4 @@ python -m pip install -r requirements.txt
 - ตัวอย่าง: `http://192.168.1.20:8000/teacher`
 - จากนั้นส่งลิงก์ `student` หรือรหัสห้องให้นักเรียน
 
-## โครงสร้างโปรเจกต์
-
-- `app/main.py` เซิร์ฟเวอร์ API และ WebSocket
-- `app/database.py` การจัดการฐานข้อมูล SQLite
-- `static/teacher.html` หน้าครู
-- `static/student.html` หน้านักเรียน
-- `static/teacher.js` ตรรกะฝั่งครู
-- `static/student.js` ตรรกะฝั่งนักเรียน
-- `static/style.css` งานออกแบบหน้าจอ
-- `start.ps1` รันเซิร์ฟเวอร์แบบปกติหรือ background
-- `stop-background.ps1` หยุด background server
-- `status-background.ps1` ตรวจสถานะ background server
-- `tray/student_tray.py` ตัว Student Native Client สำหรับ Windows
-- `start-student-tray.ps1` รัน Student Native Client ทันที
-- `install-student-tray-startup.ps1` ติดตั้ง Student Native Client ให้เริ่มตอนบูตเครื่อง
+ttttttt
